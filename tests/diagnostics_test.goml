@@ -34,7 +34,7 @@ fn rejected_derive_inputs_report_precise_diagnostics() -> () {
     defer {
         testing::assert_ok(fs::remove_dir_all(directory));
     };
-    let manifest = "[module]\npath=\"diagnostics::cli\"\n[dependencies]\n\"ecosystem::cli\"=true\n";
+    let manifest = "[module]\npath=\"diagnostics::cli\"\n[dependencies]\n\"ecosystem::cli\"={ path = \"../..\" }\n";
     testing::assert_ok(fs::write_file_structured(path::join(directory, "goml.toml"), manifest));
     let mut count = 0;
     for line in source.split("\n") {
